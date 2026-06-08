@@ -157,7 +157,7 @@
   <section class="section" style="background:var(--gray-100);">
     <div class="section-title"><h2>Profissionais em Destaque</h2></div>
     <div class="section-subtitle">Altamente avaliados pela comunidade</div>
-    <div class="pros-grid row row-cols-1 row-cols-md-2 g-4">
+    <div class="pros-grid row row-cols-1 row-cols-md-3 g-4">
       <div class="pro-card col">
         <div class="pro-card-header">
           <div class="pro-avatar" style="background:#059669;">CS</div>
@@ -182,7 +182,7 @@
         <div class="pro-desc">Eletricista certificada. Instalações residenciais e comerciais, reparos e manutenção preventiva.</div>
         <button class="btn btn-outline-success btn-conversar" onclick="showPage('chat')">Conversar</button>
       </div>
-      <div class="pro-card col" style="grid-column:1/-1;max-width:380px;">
+      <div class="pro-card col">
         <div class="pro-card-header">
           <div class="pro-avatar" style="background:#dc2626;">RM</div>
           <div class="pro-info">
@@ -498,7 +498,6 @@
       </div>
       <div class="perfil-actions">
         <button class="btn-action primary" onclick="showPage('chat')">💬 Conversar</button>
-        <button class="btn-action">R$ 70/hora</button>
       </div>
     </div>
  
@@ -559,7 +558,7 @@
     <div class="conversa-item" onclick="showPage('chat')">
       <div class="conversa-av" style="background:#059669;">LF</div>
       <div class="conversa-info">
-        <div class="time">19:41</div>
+        <div class="time">10:32</div>
         <h4>Carlos Silva</h4>
         <p>Posso ir amanhã às 14h, tudo bem?</p>
       </div>
@@ -570,7 +569,7 @@
       <div class="conversa-info">
         <div class="time">08:30</div>
         <h4>Mariana Costa</h4>
-        <p>Olá! Posso ir amanhã às 14h. Fica bem?</p>
+        <p>Olá! Posso ir segunda às 15h. Fica bem?</p>
       </div>
     </div>
   </div>
@@ -592,32 +591,32 @@
  
     <div class="chat-messages" id="chat-messages">
       <div class="msg received">
-        <div class="bubble">Oi Carlos! </div>
+        <div class="bubble">Oi Carlos! Tenho um vazamento na cozinha, embaixo da pia.</div>
         <div class="msg-time">09:15</div>
       </div>
       <div class="msg sent">
-        <div class="bubble">Olá! Vi que você precisa de um encanador. Como posso ajudar</div>
+        <div class="bubble">Olá! Vi que você precisa de um encanador. Como posso ajudar?</div>
         <div class="msg-time">09:20</div>
       </div>
       <div class="msg received">
-        <div class="bubble"> Tenho um vazamento na cozinha, embaixo da pia.</div>
-        <div class="msg-time">09:23</div>
+        <div class="bubble">Tenho um vazamento na cozinha, embaixo da pia.</div>
+        <div class="msg-time">09:32</div>
       </div>
       <div class="msg sent">
         <div class="bubble">Entendi. Pelo que descreve, pode ser a conexão do sifão. Geralmente é um reparo simples.</div>
-        <div class="msg-time">09:25</div>
-      </div>
-      <div class="msg received">
-        <div class="bubble">Que bom! Quanto ficaria mais ou menos?.</div>
-        <div class="msg-time">09:29</div>
-      </div>
-      <div class="msg received">
-        <div class="bubble">Para esse tipo de reparo, fica entre R$80 e R$120, dependendo da peça necessária.</div>
         <div class="msg-time">09:45</div>
       </div>
-     <div class="msg received">
+      <div class="msg received">
+        <div class="bubble">Que bom! Quanto ficaria mais ou menos?</div>
+        <div class="msg-time">09:59</div>
+      </div>
+      <div class="msg sent">
+        <div class="bubble">Para esse tipo de reparo, fica entre R$80 e R$120, dependendo da peça necessária.</div>
+        <div class="msg-time">10:32</div>
+      </div>
+      <div class="msg sent">
         <div class="bubble">Posso ir amanhã às 14h, tudo bem?</div>
-        <div class="msg-time">09:47</div>
+        <div class="msg-time">10:32</div>
       </div>
     </div>
  
@@ -645,6 +644,22 @@
         <input class="edit-field" type="text" value="Ryan Dias da Silva" placeholder="Nome completo">
         <input class="edit-field" type="tel" value="(11) 9583-57641" placeholder="Telefone">
         <input class="edit-field" type="text" value="Salto - SP" placeholder="Cidade - Estado">
+        <select class="edit-field" title="Tipo de prestador">
+          <option value="">Selecione seu tipo de profissão</option>
+          <option value="pedreiro">Pedreiro</option>
+          <option value="jardineiro">Jardineiro</option>
+          <option value="pintor">Pintor</option>
+          <option value="eletricista">Eletricista</option>
+          <option value="encanador">Encanador</option>
+          <option value="carpinteiro">Carpinteiro</option>
+          <option value="marceneiro">Marceneiro</option>
+          <option value="mecanico">Mecânico</option>
+          <option value="limpeza">Serviço de Limpeza</option>
+          <option value="aula">Professor / Aulas</option>
+          <option value="design">Design / Criativo</option>
+          <option value="reparos">Reparos em Geral</option>
+          <option value="outro">Outro</option>
+        </select>
       </div>
       <div class="edit-btns">
         <button class="btn-inativar" onclick="showToast('Conta inativada. Você ficará invisível para outros usuários.')">Inativar conta</button>
@@ -690,7 +705,8 @@
           <div class="form-group"><label>E-mail</label><input type="email" placeholder="seu@email.com"></div>
           <div class="form-group"><label>Telefone</label><input type="tel" placeholder="(11) 99999-9999"></div>
           <div class="form-group"><label>Cidade</label><input type="text" placeholder="Sua cidade"></div>
-         <div class="form-group"><label>CPF</label><input type="text" placeholder="000.000.000-00"></div>
+                    <div class="form-group"><label>CPF</label><input type="text" placeholder="000.000.000-00"></div>
+
           <div class="form-group"><label>Categoria de Serviço</label>
             <select>
               <option>Encanador</option><option>Eletricista</option><option>Pintor</option><option>Jardineiro</option>
@@ -708,48 +724,84 @@
   </div>
 </div>
  
-<!-- NOVO POST -->
-<div class="overlay" id="modal-post">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal('modal-post')">✕</button>
-    <h2 style="font-size:20px;font-weight:800;margin-bottom:20px;">Criar Post</h2>
-    <div class="post-form">
-      <input type="text" placeholder="Título (obrigatório)">
-      <div class="upload-box" onclick="showToast('Selecione imagens ou vídeos')">
-        <div class="icon">🖼️</div>
-        Adicionar Anexos (imagens ou vídeos)
+<!-- PÁGINA DE POST -->
+<div class="page" id="page-post">
+  <button class="back-btn" onclick="showPage('busca')"></button>← Voltar</button>
+  <div class="post-page">
+    <div class="post-card">
+      <h1>Criar Post</h1>
+      <p class="post-subtitle">Compartilhe seu trabalho com a comunidade</p>
+      <div class="post-form">
+        <div class="form-group">
+          <label>Título (obrigatório)</label>
+          <input type="text" placeholder="Título do seu post">
+        </div>
+        <div class="form-group">
+          <label>Anexos</label>
+          <div class="upload-box" onclick="showToast('Selecione imagens ou vídeos')">
+            <div class="icon">🖼️</div>
+            Adicionar Anexos (imagens ou vídeos)
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Descrição (opcional)</label>
+          <textarea placeholder="Descreva seu trabalho..." style="min-height:120px;"></textarea>
+        </div>
+        <button type="button" class="btn-primary" style="width:100%;" onclick="showToast('Post publicado com sucesso!'); showPage('busca')">Publicar Post</button>
       </div>
-      <textarea placeholder="Texto (opcional)" style="min-height:100px;border:1px solid var(--gray-300);border-radius:var(--radius-sm);padding:12px 16px;font-size:14px;font-family:'Inter',sans-serif;outline:none;resize:vertical;"></textarea>
-      <button type="button" class="btn-primary" onclick="closeModal('modal-post');showToast('Post publicado com sucesso!')">Postar</button>
     </div>
   </div>
 </div>
  
-<!-- ORÇAMENTO -->
-<div class="overlay" id="modal-orcamento">
-  <div class="modal" style="max-width:640px;">
-    <button class="modal-close" onclick="closeModal('modal-orcamento')">✕</button>
-    <h2 style="font-size:20px;font-weight:800;margin-bottom:20px;">Elaborar Orçamento</h2>
-    <div class="orcamento-form">
-      <input type="text" placeholder="Insira o Título">
-      <div class="orcamento-row">
-        <input type="date" placeholder="Data">
-        <input type="text" placeholder="Nome do cliente">
-        <input type="text" placeholder="Endereço do cliente">
-      </div>
-      <input type="text" placeholder="Valor estimado (R$)">
-      <div>
-        <label style="font-size:13px;font-weight:500;color:var(--gray-700);display:block;margin-bottom:8px;">Fotos e Vídeos do problema</label>
-        <div class="orcamento-imgs">
-          <div class="orcamento-img-box" onclick="showToast('Adicionar foto')">🖼️</div>
-          <div class="orcamento-img-box" onclick="showToast('Adicionar foto')">＋</div>
+<!-- PÁGINA DE ORÇAMENTO -->
+<div class="page" id="page-orcamento">
+  <button class="back-btn" onclick="showPage('conversas')">← Voltar</button>
+  <div class="orcamento-page">
+    <div class="orcamento-card">
+      <h1>Elaborar Orçamento</h1>
+      <p class="orcamento-subtitle">Preencha os dados do orçamento para o cliente</p>
+      <div class="orcamento-form">
+        <div class="form-group">
+          <label>Título do Orçamento</label>
+          <input type="text" placeholder="Insira o Título">
         </div>
-      </div>
-      <textarea placeholder="Descrição do Problema — Detalhe o problema do cliente..." style="border:1px solid var(--gray-300);border-radius:var(--radius-sm);padding:12px 16px;font-size:14px;font-family:'Inter',sans-serif;min-height:80px;resize:vertical;outline:none;"></textarea>
-      <textarea placeholder="Descrição do que será realizado — Detalhe o que planeja para resolver o problema..." style="border:1px solid var(--gray-300);border-radius:var(--radius-sm);padding:12px 16px;font-size:14px;font-family:'Inter',sans-serif;min-height:80px;resize:vertical;outline:none;"></textarea>
-      <div class="orcamento-actions">
-        <button class="btn-primary" style="flex:1;" onclick="closeModal('modal-orcamento');showToast('Orçamento enviado ao cliente!')">Enviar</button>
-        <button class="btn-secondary" style="flex:1;" onclick="showToast('Orçamento salvo!');closeModal('modal-orcamento')">Salvar</button>
+        <div class="orcamento-row">
+          <div class="form-group" style="flex:1;">
+            <label>Data</label>
+            <input type="date" placeholder="Data">
+          </div>
+          <div class="form-group" style="flex:1;">
+            <label>Nome do Cliente</label>
+            <input type="text" placeholder="Nome do cliente">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Endereço do Cliente</label>
+          <input type="text" placeholder="Endereço do cliente">
+        </div>
+        <div class="form-group">
+          <label>Valor Estimado (R$)</label>
+          <input type="text" placeholder="Valor estimado">
+        </div>
+        <div class="form-group">
+          <label>Fotos e Vídeos do Problema</label>
+          <div class="orcamento-imgs">
+            <div class="orcamento-img-box" onclick="showToast('Adicionar foto')">🖼️</div>
+            <div class="orcamento-img-box" onclick="showToast('Adicionar foto')">＋</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Descrição do Problema</label>
+          <textarea placeholder="Detalhe o problema do cliente..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Descrição do Serviço</label>
+          <textarea placeholder="Detalhe o que planeja para resolver o problema..."></textarea>
+        </div>
+        <div class="orcamento-actions">
+          <button class="btn-primary" style="flex:1;" onclick="showToast('Orçamento enviado ao cliente!');showPage('conversas')">Enviar</button>
+          <button class="btn-secondary" style="flex:1;" onclick="showToast('Orçamento salvo!');showPage('conversas')">Salvar</button>
+        </div>
       </div>
     </div>
   </div>
@@ -824,7 +876,7 @@
     showPage('cadastro');
   }
   function openPostModal() {
-    openModal('modal-post');
+    showPage('post');
   }
   function closeModal(id) {
     const overlay = document.getElementById(id);
@@ -962,13 +1014,13 @@
     toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
   }
  
-  // Open orçamento modal from the chat action button
+  // Open orçamento page from the chat action button
   const orcamentoBtn = document.getElementById('btn-orcamento');
   if (orcamentoBtn) {
     orcamentoBtn.addEventListener('click', function(e) {
       e.preventDefault();
       e.stopPropagation();
-      openModal('modal-orcamento');
+      showPage('orcamento');
     });
   }
 </script>
